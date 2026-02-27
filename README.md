@@ -64,3 +64,13 @@ uvicorn app.main:app --reload
 
 All DB operations are implemented using `async` / `await` with async SQLAlchemy sessions.
 
+
+Migration
+1. ONLY created the migration file.
+alembic revision --autogenerate -m "create rbac tables"
+
+2. apply it to the database.
+alembic upgrade head
+
+3. Delete ALL migration files
+alembic/versions/

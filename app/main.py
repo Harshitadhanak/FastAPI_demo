@@ -1,7 +1,8 @@
 from fastapi import FastAPI
-from app.api.v1.routes import users
+from app.api.v1.routes import auth, users
 from app.db.base import Base
 from app.db.session import engine
+from app.core.config import get_settings   # ✅ add this
 
 
 def create_app() -> FastAPI:
@@ -9,8 +10,8 @@ def create_app() -> FastAPI:
 
     # Routers
     app.include_router(users.router, prefix="/api/v1/users", tags=["users"])
-
-    # Create tables on startup
+    app.include_router(auth.router, prefix="/api/v1/auth", tags=["auth"])
+    
     @app.on_event("startup")
     async def create_tables():
         async with engine.begin() as conn:
